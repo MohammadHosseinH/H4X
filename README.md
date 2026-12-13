@@ -1,5 +1,8 @@
 # H4X
 
+## Mohammad Hossein Hashemi
+## 40213031
+
 H4X is a small educational operating system for the RISC-V architecture. It
 is designed to make the path from machine startup to an interactive user
 program easy to read, build, and extend.
