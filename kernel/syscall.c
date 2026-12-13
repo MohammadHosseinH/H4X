@@ -16,6 +16,7 @@ int sys_mkdir(struct trapframe *); int sys_chdir(struct trapframe *); int sys_un
 int sys_dup(struct trapframe *); int sys_pipe(struct trapframe *); int sys_readdir(struct trapframe *);
 int sys_ps(struct trapframe *); int sys_pwd(struct trapframe *); int sys_uptime(struct trapframe *);
 int sys_enter_child(struct trapframe *); int sys_leave_child(struct trapframe *);
+int sys_getppid(struct trapframe *);
 
 static int (*handlers[NSYSCALL])(struct trapframe *) = {
   [SYS_fork] = sys_fork, [SYS_exit] = sys_exit, [SYS_wait] = sys_wait,
@@ -26,6 +27,7 @@ static int (*handlers[NSYSCALL])(struct trapframe *) = {
   [SYS_dup] = sys_dup, [SYS_pipe] = sys_pipe, [SYS_readdir] = sys_readdir,
   [SYS_ps] = sys_ps, [SYS_pwd] = sys_pwd, [SYS_uptime] = sys_uptime,
   [SYS_enter_child] = sys_enter_child, [SYS_leave_child] = sys_leave_child,
+  [SYS_getppid] = sys_getppid,
 };
 
 static uint64 arg(struct trapframe *tf, int n) {

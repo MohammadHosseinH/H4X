@@ -46,6 +46,22 @@ int sys_getpid(struct trapframe *tf) {
   return p ? p->pid : -1;
 }
 
+/*
+ * getppid: return the PID of the parent of the calling process.
+ * The parent PID is stored in the process record (struct proc) when the
+ * process is created by allocproc(). If there is no current process, the
+ * call fails with -1, the same error convention used by the other calls.
+ */
+int sys_getppid(struct trapframe *tf) {
+  (void)tf;
+  struct proc *p = myproc();
+  if (!p) return -1;
+  acquire(&p->lock);
+  int ppid = p->parent_pid;
+  release(&p->lock);
+  return ppid;
+}
+
 int sys_sleep(struct trapframe *tf) {
   int n;
   if (sys_argint(tf, 0, &n) < 0) return -1;

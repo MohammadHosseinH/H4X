@@ -9,7 +9,7 @@ make >/dev/null
 set +e
 (
   sleep 0.4
-  printf 'help\nhello\nwelcome\nls\nmkdir smoke\ncd smoke\npwd\ncd ..\necho smoke-ok\nuptime\nsleep 1\nps\nhistory\nshell\nps\nhistory\nshell\nps\nhistory\nsleep 1\nexit\nhistory\nexit\nhistory\nexit\n'
+  printf 'help\ngetppid\nhello\nwelcome\nls\nmkdir smoke\ncd smoke\npwd\ncd ..\necho smoke-ok\nuptime\nsleep 1\nps\nhistory\nshell\nps\nhistory\ngetppid\nshell\nps\nhistory\ngetppid\nsleep 1\nexit\nhistory\nexit\nhistory\nexit\n'
 ) | timeout 10 qemu-system-riscv64 \
     -machine virt -bios none -kernel build/kernel.elf \
     -nographic -monitor none -serial stdio >"$out" 2>&1
@@ -37,4 +37,7 @@ grep -q "Active shell levels: 3" "$out"
 grep -q "3    SLEEPING" "$out"
 grep -q "4    RUNNING" "$out"
 grep -q "Returned to shell level 1." "$out"
+grep -q "getppid: pid 2, parent pid 1" "$out"
+grep -q "getppid: pid 3, parent pid 2" "$out"
+grep -q "getppid: pid 4, parent pid 3" "$out"
 printf '%s\n' "[H4X] QEMU smoke test passed"

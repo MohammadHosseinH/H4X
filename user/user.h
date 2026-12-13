@@ -21,6 +21,7 @@ int wait(int *status);
 int kill(int pid);
 int exec(const char *name);
 int getpid(void);
+int getppid(void);
 int sleep(int ticks);
 int enter_child(int child_pid);
 int leave_child(int parent_pid);
@@ -55,5 +56,6 @@ int cmd_echo(char **argv, int argc);
 int cmd_hello(char **argv, int argc);
 int cmd_rm(const char *path);
 int cmd_ps(void);
+int cmd_getppid(void);
 
 #endif

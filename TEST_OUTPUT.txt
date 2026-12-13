@@ -1,0 +1,62 @@
+
+H4X booting...
+[ok] kalloc
+[vm] bare identity mapping enabled; Sv39 is an extension point
+[ok] vm
+[ok] proc
+[ok] fs
+[bio] buffer cache ready
+[log] transactional hooks ready
+[virtio] disk hook ready (in-memory image)
+[ok] timer
+[ok] trap
+[ok] init pid=1, shell pid=2
+[ok] entering user mode; type help
+
+
+H4X user space online.
+init: starting interactive shell (pid 2)
+Type 'help' for commands.
+H4X[1]:/$ getppid
+getppid: pid 2, parent pid 1
+H4X[1]:/$ ps
+PID  STATE      NAME       PPID
+1    SLEEPING  init  0
+2    RUNNING  sh  1
+H4X[1]:/$ history
+Active shell levels: 1
+  level 1  shell pid 2
+H4X[1]:/$ shell
+Entering shell level 2 (pid 3). Type exit to return.
+Type 'help' for commands.
+H4X[2]:/$ getppid
+getppid: pid 3, parent pid 2
+H4X[2]:/$ ps
+PID  STATE      NAME       PPID
+1    SLEEPING  init  0
+2    SLEEPING  sh  1
+3    RUNNING  sh  2
+H4X[2]:/$ shell
+Entering shell level 3 (pid 4). Type exit to return.
+Type 'help' for commands.
+H4X[3]:/$ getppid
+getppid: pid 4, parent pid 3
+H4X[3]:/$ ps
+PID  STATE      NAME       PPID
+1    SLEEPING  init  0
+2    SLEEPING  sh  1
+3    SLEEPING  sh  2
+4    RUNNING  sh  3
+H4X[3]:/$ exit
+Returned to shell level 2.
+H4X[2]:/$ getppid
+getppid: pid 3, parent pid 2
+H4X[2]:/$ exit
+Returned to shell level 1.
+H4X[1]:/$ getppid
+getppid: pid 2, parent pid 1
+H4X[1]:/$ ls
+README  welcome  tmp/  
+H4X[1]:/$ echo still-works
+still-works
+H4X[1]:/$ exit

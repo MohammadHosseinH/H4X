@@ -66,6 +66,7 @@ static void help(void) {
   uputs("  pwd             print the current directory\n");
   uputs("\nProcesses and time:\n");
   uputs("  ps              list processes\n");
+  uputs("  getppid         print this shell's pid and parent pid\n");
   uputs("  sleep TICKS     pause this shell for timer ticks\n");
   uputs("  uptime          print elapsed timer ticks\n");
   uputs("\nShell:\n");
@@ -184,6 +185,7 @@ void sh_main(void) {
     else if (!ustrcmp(argv[0], "rm")) {
       if (argc < 2) uputs("usage: rm PATH\n"); else cmd_rm(argv[1]);
     } else if (!ustrcmp(argv[0], "ps")) cmd_ps();
+    else if (!ustrcmp(argv[0], "getppid")) cmd_getppid();
     else if (!ustrcmp(argv[0], "sleep")) {
       if (argc < 2) {
         uputs("usage: sleep TICKS\n");
